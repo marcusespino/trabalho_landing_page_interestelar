@@ -1,0 +1,33 @@
+@use 'variaveis';
+@use 'responsividade' as *;
+
+.movie {
+    background-color: variaveis.$corDeFundoSecundaria;
+    text-align: center;
+
+    &__content {
+        iframe {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16/9; 
+            border-radius: 10px;
+        }
+    }
+
+    @media (max-width: $tablet) {
+        padding: 6vw;
+
+        .title--big {
+            font-size: 28px;
+        }
+    }
+
+    @media (max-width: $mobile) {
+        padding: 8vw;
+
+        .title--big {
+            font-size: 22px;
+        }
+    }
+}
+

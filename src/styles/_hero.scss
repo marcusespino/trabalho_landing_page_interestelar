@@ -1,0 +1,71 @@
+@use 'variaveis';
+@use 'responsividade' as *;
+
+.hero {
+    position: relative;
+    padding: 5.6vw;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 0;
+    overflow: hidden;
+
+    &__background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+
+        iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 60.25vw;
+            min-height: 100vh;
+            min-width: 177.77vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -2;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%; 
+            z-index: -1;
+        }
+    }
+}
+}
+
+.hero {
+    padding: 2vw;
+
+    @media (max-width: $tablet) {
+        padding: 4vw;
+    }
+
+    @media (max-width: $mobile) {
+        padding: 6vw;
+        min-height: 60vh;
+    }
+
+    &__background iframe {
+        @media (max-width: $tablet) {
+            width: 100%;
+            height: 70vw;
+        }
+
+        @media (max-width: $mobile) {
+            height: 60vw;
+        }
+    }
+}

@@ -1,0 +1,25 @@
+@use 'variaveis';
+@use 'responsividade' as *;
+
+.divisor {
+    height: 100px;
+    background-color: variaveis.$corTextoPrincipal;
+    background-image: url(../images/icons/murph_bookshelf.png);
+    align-items: center;
+    justify-content: center;
+    border: none;
+    margin: -1px 0; 
+}
+
+.divisor {
+    height: 100px;
+
+    @media (max-width: $tablet) {
+        height: 60px;
+    }
+
+    @media (max-width: $mobile) {
+        height: 40px;
+        background-size: contain;
+    }
+}

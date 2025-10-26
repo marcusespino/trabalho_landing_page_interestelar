@@ -1,0 +1,126 @@
+@use 'variaveis';
+@use 'responsividade' as *;
+
+.header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    background-color: variaveis.$corDoHeader;
+    transition: backgroud-color 0.5s ease;
+    z-index: 1;
+
+        &__container {
+        padding: 4px 5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+
+    &__logo {
+        max-width: 200px;
+        width: 100%;
+        margin-left: 30px;
+        transition: transform 0.3s;
+
+        &:hover {
+            cursor: pointer;
+            transform: scale(1.1);
+        }
+    }
+
+    &__patch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        
+        &__item {
+            list-style: none;
+            
+            img {
+                display: block;
+                height: 100px; 
+            }
+        }
+    }
+
+    &__links {
+        display: flex;
+
+        &__item {
+            margin: 5px;
+            transition: opacity 0.5s ease;
+        }
+    }
+}
+
+.header__links {
+    display: flex;
+    gap: 20px; 
+
+    &__item {
+        list-style: none;
+    }
+
+    .button {
+        width: 200px;     
+        height: 60px;     
+        margin-right: 30px;
+        font-size: 20px;  
+        letter-spacing: 3px;
+        background-color: variaveis.$corTextoPrincipal;
+        border-radius: 6px;
+        text-transform: uppercase;
+        transition: background-color 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+            background-color: lighten(variaveis.$corTextoPrincipal, 7%);
+        }
+    }
+}
+
+.header {
+
+    @media (max-width: $tablet) {
+        &__container {
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        &__logo {
+            margin-left: 0;
+            max-width: 140px;
+        }
+
+        &__patch {
+            img {
+                height: 60px;
+            }
+        }
+
+        &__links {
+            flex-wrap: wrap;
+            justify-content: center;
+
+            .button {
+                width: 140px;
+                height: 45px;
+                font-size: 16px;
+                margin: 5px;
+            }
+        }
+    }
+
+    @media (max-width: $mobile) {
+        &__patch {
+            display: none; 
+        }
+
+        &__logo {
+            max-width: 100px;
+        }
+    }
+}
